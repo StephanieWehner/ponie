@@ -1,0 +1,20 @@
+# ponie show library - one [<key>] table per podcast.
+#
+# The easy way to add one:  ponie add-podcast <key> --url <feed-url>
+# (which verifies the feed and writes the entry for you).
+
+[maus]
+url = "https://example.com/maus/feed.xml"
+name = "Die Sendung mit der Maus"
+min_sec = 60          # skip episodes shorter than this (seconds)
+max_sec = 1800        # skip episodes longer than this (seconds)
+sorting = "newest"    # newest | oldest | random
+exclude = []          # skip episodes whose title contains any of these words
+
+[bedtime]
+url = "https://example.com/bedtime/feed.xml"
+name = "Gute-Nacht-Geschichten"
+min_sec = 120
+max_sec = 900
+sorting = "newest"
+exclude = ["Halloween", "Grusel"]   # e.g. keep scary episodes off a bedtime tonie

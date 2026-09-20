@@ -1,0 +1,19 @@
+# Example crontab entry for a daily unattended ponie sync.
+#
+#   crontab -e
+#
+# and add a line like this (adjust the path to your ponie install and the
+# TONIE_HOME to wherever you keep your config + library):
+
+CRON_TZ=Europe/Amsterdam
+
+# Every day at 17:00, roll the newest episodes onto your 'auto' tonies so they
+# are ready for the evening. --unattended touches ONLY mode=auto tonies;
+# pinned and 'ask' tonies are left alone. A report is written to the digest dir.
+0 17 * * *  TONIE_HOME="$HOME/.local/share/ponie" "$HOME/.local/bin/ponie" sync --apply --unattended >> "$HOME/.local/share/ponie/logs/sync.log" 2>&1
+
+# Notes:
+# - `pipx install` puts the `ponie` command in ~/.local/bin by default.
+# - If your config lives in the default XDG location you can drop TONIE_HOME,
+#   but cron has a minimal environment, so setting it explicitly is safest.
+# - Run `ponie sync` (without --apply) yourself first to see the plan.

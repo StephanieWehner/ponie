@@ -1,0 +1,26 @@
+# Credentials — NEVER commit
+.env
+*.env
+!*.env.example
+
+# Personal config, library and run data (user-supplied; live in the data dir,
+# not the repo). Templates live in examples/.
+/state/
+/library/
+/digest/
+/inbox/
+/logs/
+*.bak
+tonies-snapshot-*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

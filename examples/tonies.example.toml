@@ -1,0 +1,27 @@
+# ponie register - one [[tonie]] block per Creative Tonie.
+#
+# Copy this to your config dir as tonies.toml (or run `ponie init`, which does
+# it for you), then fill in real ids from `ponie list`.
+#
+# mode:
+#   "pinned"  never written (the safe default; use it for hand-loaded tonies)
+#   "ask"     reported, but only written on an explicit command
+#   "auto"    kept in sync daily (set automatically by `ponie attach`)
+
+[[tonie]]
+id = "0000000000000000"          # from `ponie list`
+name = "Bird"                    # your name for it
+looks_like = "the blue bird"     # an extra hint, optional
+mode = "auto"
+feeds = ["maus"]                 # show keys from podcasts.toml
+max_minutes = 90                 # roll the oldest off to stay under this
+note = ""
+
+[[tonie]]
+id = "1111111111111111"
+name = "Star"
+looks_like = "the red star"
+mode = "pinned"                  # holds hand-loaded audio; never touched
+feeds = []
+max_minutes = 90
+note = "bedtime recordings from grandma - do not overwrite"

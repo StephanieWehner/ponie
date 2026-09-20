@@ -1,0 +1,10 @@
+# A simple name -> feed-URL phone-book. Nothing here is active until you run
+# `ponie add-podcast <name>`, which copies the entry into podcasts.toml.
+#
+# Handy for keeping a list of feeds you might want, without committing to them.
+
+[maus]
+url = "https://example.com/maus/feed.xml"
+
+[bedtime]
+url = "https://example.com/bedtime/feed.xml"
