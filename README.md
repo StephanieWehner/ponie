@@ -377,17 +377,23 @@ support** (see the MIT [LICENSE](LICENSE)): issues are read when time allows and
 or may not get a reply, and there's no obligation to fix, maintain, or help. You're
 very welcome to use it, fork it, and send pull requests.
 
-## Related projects
+## Credits & related projects
 
-ponie stands on the shoulders of the community `tonie-api`, and it isn't the only
-way to get audio onto a Toniebox:
+ponie is built on **[tonie-api](https://github.com/Wilhelmsson177/tonie-api)** by
+**Willi Meierhof** (MIT) — the library that does *all* the real communication with
+the Tonie cloud (logging in, reading Tonies, uploading chapters). Without it there
+would be no ponie: it is the foundation, and ponie is essentially a **library
+manager and safety layer built on top of it**. Huge thanks. 🙏
 
-- **[tonie-podcast-sync](https://github.com/alexhartm/tonie-podcast-sync)** — the
-  closest sibling: syncs podcast episodes to Creative Tonies via the same Tonie
-  cloud API. If all you want is "keep the latest few episodes on a Tonie," it does
-  that cleanly. ponie differs by keeping a **permanent local library** (nothing is
-  lost when it rolls off), letting you **import your own mp3s**, and adding
-  **pinned/ask/auto** per-Tonie protection with dry-run-by-default writes.
+Other projects worth knowing in this space:
+
+- **[tonie-podcast-sync](https://github.com/alexhartm/tonie-podcast-sync)** by
+  `alexhartm` — the closest sibling, and also built on `tonie-api`: it syncs podcast
+  episodes to Creative Tonies. If all you want is "keep the latest few episodes on a
+  Tonie," it does that cleanly. ponie differs by keeping a **permanent local
+  library** (nothing is lost when it rolls off), letting you **import your own
+  mp3s**, and adding **pinned/ask/auto** per-Tonie protection with
+  dry-run-by-default writes.
 - **[TonieToolbox](https://github.com/Quentendo64/TonieToolbox)** — a different
   layer: converts audio into the **TAF** format for **reverse-engineered** boxes via
   teddyCloud. For custom-firmware users, not the official cloud.
