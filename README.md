@@ -106,6 +106,11 @@ pipx install git+https://github.com/StephanieWehner/ponie
 your PATH — this is the recommended way. If you don't have pipx:
 `python3 -m pip install --user pipx && pipx ensurepath`.
 
+Once installed, **`ponie` is a command you run from any folder** — there's no app
+window, and you don't run it from inside a source directory. If your shell can't
+find it right after installing, open a new terminal (or run `pipx ensurepath`
+once so `~/.local/bin` is on your PATH).
+
 (Plain `pip install git+https://github.com/StephanieWehner/ponie` also works if you
 prefer to manage environments yourself.)
 
