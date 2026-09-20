@@ -367,9 +367,15 @@ automatically).
 
 ## Questions or problems?
 
-Please **[open an issue on GitHub](https://github.com/StephanieWehner/ponie/issues)**
-— that's the right place for questions, bug reports and ideas, and it lets others
-find the answer too. (Please don't email; issues are how this gets supported.)
+If something's unclear or broken, please
+**[open an issue on GitHub](https://github.com/StephanieWehner/ponie/issues)** — that
+keeps answers in one public place where others can find them too. Please don't email.
+
+**About support.** ponie is shared freely, in the hope it's useful — it's a personal
+open-source project, not a product. It comes with **no warranty and no promise of
+support** (see the MIT [LICENSE](LICENSE)): issues are read when time allows and may
+or may not get a reply, and there's no obligation to fix, maintain, or help. You're
+very welcome to use it, fork it, and send pull requests.
 
 ## Related projects
 
