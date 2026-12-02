@@ -432,6 +432,36 @@ def test_wipe():
         rc, out = run_wipe(api, apply=True)
         check("empty", api.titles("t1") == [], api.titles("t1"))
 
+    print("  and a write the cloud refuses is reported, not claimed")
+    with world({}, reg(mode="ask", feeds="[]")):
+        seed_archive("news", [("Folge 1", 900), ("Folge 2", 900)])
+
+        class RefusingCloud(FakeTonieAPI):
+            # The real tonie_api on an HTTP error: logs it, returns normally.
+            def sort_chapter_of_tonie(self, creative_tonie, sort_list):
+                self.calls.append(("sort", creative_tonie.id,
+                                   [c.title for c in sort_list]))
+
+        api = RefusingCloud({"t1": ("Drache", [("Folge 1", 900),
+                                               ("Folge 2", 900)])})
+        saved, tonie.api_client = tonie.api_client, lambda: api
+        try:
+            with redirect_stdout(io.StringIO()) as buf:
+                import contextlib
+                with contextlib.redirect_stderr(buf):
+                    rc = tonie.cmd_wipe(types.SimpleNamespace(tonie="t1",
+                                                              apply=True))
+        finally:
+            tonie.api_client = saved
+        out = buf.getvalue()
+        check("exits non-zero", rc == 1, rc)
+        check("says the cloud did not take it",
+              "did not take the change" in out, out)
+        check("does not claim it removed them", "removed 2" not in out, out)
+        from ponie.library import Library
+        marked = [e.key for e in Library().episodes.values() if "t1" in e.used_on]
+        check("not marked as heard", marked == [], marked)
+
     print("  and wipe refuses a pinned tonie")
     with world({}, reg(mode="pinned", feeds="[]")):
         seed_archive("news", [("Folge 1", 900)])

@@ -706,17 +706,38 @@ def cmd_wipe(args) -> int:
     print(f"  (state before this recorded in digest/{snap.name})")
     api.sort_chapter_of_tonie(live, kept)
 
+    # tonie_api swallows a refused write: it logs the HTTP error and returns
+    # as if all went well. So what was removed is read back from the cloud,
+    # never assumed from having asked.
+    after = next((x for x in api.get_all_creative_tonies() if x.id == tid), None)
+    if after is None:
+        die(f"{who} could not be read back after the write, so whether the "
+            f"wipe took is unknown. Check with: ponie show {args.tonie}")
+    still_there = {c.id for c in after.chapters}
+    gone = [c for c in removable if c.id not in still_there]
+    stuck = [c for c in removable if c.id in still_there]
+
     # Wiped counts as heard: the sync must not refill the tonie with what
-    # was just removed, and upload can always put it back.
-    for c in removable:
+    # was just removed, and upload can always put it back. Only what really
+    # went: an episode still on the tonie has not been taken off it.
+    for c in gone:
         ep = archive.held_by_title(c.title)
         if ep:
             archive.note_used(ep.key, tid)
     archive.save()
 
-    after = next((x for x in api.get_all_creative_tonies() if x.id == tid), None)
-    n = len(after.chapters) if after else len(kept)
-    print(f"\nremoved {len(removable)}; {who} now holds {n} chapter(s).")
+    if stuck:
+        print(f"\nThe Tonie cloud did not take the change: {len(stuck)} of "
+              f"{len(removable)} chapter(s) are still on {who}"
+              + (f" ({len(gone)} did go)" if gone else "") + ".",
+              file=sys.stderr)
+        print("Nothing is lost - those still there are untouched. Try again "
+              "in a few minutes; if it keeps failing, `ponie show "
+              f"{args.tonie}` shows what is on it.", file=sys.stderr)
+        return 1
+
+    print(f"\nremoved {len(gone)}; {who} now holds {len(after.chapters)} "
+          "chapter(s).")
     print("A sync will not put these episodes back on its own; "
           "ponie upload does, any time.")
     if entry and entry.feeds:
